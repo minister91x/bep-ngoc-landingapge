@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bếp Ngọc Handmade - Trọn Vị Yêu Thương</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Heading) & Lexend (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFBF7',
+                        warmBrown: '#8B4513',
+                        honeyYellow: '#E6A15C',
+                        brickRed: '#D9381E',
+                        softGray: '#F5F2EB'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lexend"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #FDFBF7;
+            color: #3D2513;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E6A15C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B4513;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-honeyYellow selection:text-white">
+
+    <!-- FLOATING CART INDICATOR -->
+    <div id="floating-cart" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-500">
+        <button onclick="scrollToOrderForm()" class="bg-brickRed text-white px-6 py-4 rounded-full shadow-2xl flex items-center space-x-3 hover:bg-red-700 transition duration-300 transform hover:scale-105 active:scale-95 border-2 border-white">
+            <div class="relative">
+                <i class="fas fa-shopping-basket text-xl"></i>
+                <span id="cart-count" class="absolute -top-3 -right-3 bg-white text-brickRed text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border border-brickRed animate-bounce">0</span>
+            </div>
+            <span class="font-semibold text-sm">Giỏ hàng của bạn (<span id="cart-total-price">0đ</span>)</span>
+        </button>
+    </div>
+
+    <!-- TOAST SYSTEM (Hộp thoại báo tin nhanh chóng) -->
+    <div id="toast-container" class="fixed top-6 right-6 z-50 flex flex-col space-y-3 pointer-events-none"></div>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 bg-cream/90 backdrop-blur-md border-b border-honeyYellow/10 z-40 transition-all">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo thương hiệu -->
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-2xl font-bold font-serif text-warmBrown tracking-wide flex items-center gap-2">
+                    <span class="p-1.5 bg-honeyYellow/10 rounded-lg text-brickRed">🥐</span>
+                    Bếp <span class="text-honeyYellow">Ngọc</span>
+                </span>
+            </a>
+            
+            <!-- Danh sách menu điều hướng -->
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-warmBrown/90">
+                <a href="#menu" class="hover:text-brickRed transition-colors">Thực Đơn</a>
+                <a href="#how-it-works" class="hover:text-brickRed transition-colors">Quy Trình</a>
+                <a href="#combos" class="hover:text-brickRed transition-colors">Combo Tiết Kiệm</a>
+                <a href="#faqs" class="hover:text-brickRed transition-colors">Giải Đáp</a>
+            </div>
+
+            <!-- Nút liên hệ đặt ngay -->
+            <a href="#dat-hang" class="bg-honeyYellow/10 text-warmBrown border border-honeyYellow/30 px-5 py-2 rounded-full text-sm font-semibold hover:bg-brickRed hover:text-white hover:border-brickRed transition-all duration-300">
+                <i class="fas fa-phone-alt mr-2 text-xs"></i> 09xx.xxx.xxx
+            </a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION WITH REAL IMAGE -->
+    <section class="relative pt-8 pb-16 md:py-24 overflow-hidden">
+        <!-- Đường cong trang trí nghệ thuật nền -->
+        <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+            <svg class="absolute right-0 top-1/4 w-1/3 h-1/2" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="120" cy="50" r="50" fill="#E6A15C" opacity="0.1" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                
+                <!-- Cột trái: Nội dung thu hút -->
+                <div class="md:col-span-7 space-y-6 text-center md:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-honeyYellow/15 text-warmBrown px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brickRed opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brickRed"></span>
+                        </span>
+                        <span>Đang Đỏ Lửa Nướng Mẻ Bánh Mới</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif text-warmBrown leading-tight">
+                        Vị Ngon Nhà Làm – <br>
+                        <span class="text-brickRed italic">Chạm Vào Là Mê!</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-warmBrown/80 max-w-xl mx-auto md:mx-0 font-light leading-relaxed">
+                        Hương vị truyền thống kết hợp nguyên liệu cao cấp, chọn lọc kỹ càng. Bánh tươi ra lò nóng hổi mỗi ngày, ít ngọt, không chất bảo quản, chuẩn vị yêu thương đong đầy.
+                    </p>
+                    
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                        <a href="#menu" class="w-full sm:w-auto text-center bg-brickRed text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:bg-red-700 hover:shadow-red-700/20 hover:-translate-y-0.5 transition-all duration-300 text-base">
+                            Khám Phá Menu <i class="fas fa-arrow-down ml-2"></i>
+                        </a>
+                        <a href="#dat-hang" class="w-full sm:w-auto text-center bg-white text-warmBrown border-2 border-honeyYellow/20 hover:border-honeyYellow px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:bg-softGray text-base">
+                            Đặt Bánh Ngay <i class="fas fa-shopping-cart ml-2 text-honeyYellow"></i>
+                        </a>
+                    </div>
+
+                    <!-- Lợi ích nhanh -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-honeyYellow/10 max-w-md mx-auto md:mx-0">
+                        <div class="text-center md:text-left">
+                            <span class="block text-2xl font-bold font-serif text-brickRed">100%</span>
+                            <span class="text-xs text-warmBrown/70">Handmade sạch</span>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <span class="block text-2xl font-bold font-serif text-brickRed">0%</span>
+                            <span class="text-xs text-warmBrown/70">Chất bảo quản</span>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <span class="block text-2xl font-bold font-serif text-brickRed">Fresh</span>
+                            <span class="text-xs text-warmBrown/70">Ra lò hằng ngày</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Hình ảnh thực tế vô cùng quyến rũ của Bánh Su Kem nướng vàng ươm -->
+                <div class="md:col-span-5 flex justify-center relative">
+                    <!-- Khung ảnh cách điệu ấm áp mộc mạc -->
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 bg-white rounded-3xl p-3 shadow-2xl border-4 border-[#F2EDE1] flex items-center justify-center overflow-hidden group">
+                        <!-- Vòng tròn nền quay nhẹ nhàng -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-honeyYellow/10 to-transparent rounded-full animate-[spin_30s_linear_infinite]"></div>
+                        
+                        <!-- Ảnh thực tế bánh su kem nướng vàng óng ả -->
+                        <div class="relative z-10 w-full h-full rounded-2xl overflow-hidden shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?q=80&w=800&auto=format&fit=crop" 
+                                 alt="Bánh Su Kem Bếp Ngọc" 
+                                 class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                                 onerror="this.src='https://placehold.co/600x600/F4D39B/8B4513?text=Banh+Su+Kem'">
+                            
+                            <!-- Lớp phủ bóng tối mờ lãng mạn phía chân ảnh để làm nổi văn bản -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-90"></div>
+                            
+                            <!-- Nhãn Bestseller nổi bật -->
+                            <span class="absolute top-4 right-4 bg-brickRed text-white text-xs px-3.5 py-1.5 rounded-full font-bold shadow-lg rotate-12 z-20 flex items-center gap-1.5 animate-bounce">
+                                <i class="fas fa-star text-yellow-300"></i> Bestseller
+                            </span>
+                            
+                            <!-- Mô tả chân dung chiếc bánh -->
+                            <div class="absolute bottom-4 left-4 right-4 z-20 text-white text-left">
+                                <p class="font-serif text-xl sm:text-2xl font-bold drop-shadow-md">Bánh Su Kem Mát Lạnh</p>
+                                <p class="text-xs text-honeyYellow drop-shadow-sm font-light italic">"Vỏ mỏng tan, nhân kem ngập tràn béo ngậy"</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Lớp trang trí mộc mạc rìa khung ảnh -->
+                        <div class="absolute bottom-4 left-4 text-warmBrown/10 text-xl"><i class="fas fa-seedling"></i></div>
+                        <div class="absolute top-8 right-8 text-warmBrown/10 text-xl"><i class="fas fa-wheat-awn"></i></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF RUNNING BAND -->
+    <section class="bg-warmBrown py-5 text-cream relative overflow-hidden shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 overflow-hidden flex flex-wrap items-center justify-center gap-6 md:gap-12 text-center text-sm sm:text-base font-light">
+            <div class="flex items-center space-x-2">
+                <span class="bg-brickRed text-white text-xs px-2.5 py-1 rounded-full font-bold">WOW!</span>
+                <span class="font-medium">Hơn 5,000+ chiếc bánh đã "lên đường" phục vụ các tín đồ ăn vặt Hà Nội</span>
+            </div>
+            <div class="h-4 w-px bg-cream/30 hidden md:block"></div>
+            <div class="flex items-center space-x-6">
+                <span class="opacity-70 flex items-center gap-1.5"><i class="fas fa-shipping-fast text-honeyYellow"></i> Giao hàng hỏa tốc</span>
+                <span class="opacity-70 flex items-center gap-1.5"><i class="fas fa-heart text-brickRed"></i> Chuẩn vị mẹ làm</span>
+                <span class="opacity-70 flex items-center gap-1.5"><i class="fas fa-leaf text-green-400"></i> Nguyên liệu cao cấp</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION WITH REAL APPETIZING IMAGES -->
+    <section id="menu" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-brickRed font-semibold text-sm tracking-widest uppercase">Thực Đơn Tươi Mới</span>
+            <h2 class="text-3xl md:text-4xl font-serif text-warmBrown mt-2">Hương Vị Lành Mạnh & Đậm Đà</h2>
+            <div class="w-16 h-1 bg-honeyYellow mx-auto mt-4 rounded-full"></div>
+            <p class="text-warmBrown/70 mt-3 font-light">Mỗi loại bánh là một câu chuyện tâm huyết, chuẩn bị thủ công với lòng say mê nghề bánh của chúng mình.</p>
+        </div>
+
+        <!-- Grid Menu Sản phẩm -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Card 1: Bánh Bao Thịt Hành (Mini) -->
+            <div class="bg-white rounded-2xl p-4 border border-honeyYellow/15 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-softGray flex items-center justify-center">
+                        <svg viewBox="0 0 400 200" class="w-full h-full bg-[#FAF6EE]">
+                            <defs>
+                                <linearGradient id="steam-grad-1" x1="0%" y1="100%" x2="0%" y2="0%">
+                                    <stop offset="0%" stop-color="#E6A15C" stop-opacity="0.2"/>
+                                    <stop offset="100%" stop-color="#E6A15C" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Steamer basket -->
+                            <ellipse cx="200" cy="130" rx="130" ry="40" fill="#EADBC8" stroke="#D2B48C" stroke-width="4"/>
+                            <ellipse cx="200" cy="124" rx="124" ry="34" fill="#DFD0B8"/>
+                            <ellipse cx="200" cy="120" rx="118" ry="30" fill="#C5B097"/>
+                            
+                            <!-- Three mini bao buns -->
+                            <g transform="translate(140, 105)">
+                                <path d="M 0 12 Q -22 12 -22 -8 Q -22 -22 0 -22 Q 22 -22 22 -8 Q 22 12 0 12 Z" fill="#FDFBF7" stroke="#8B4513" stroke-width="1.5"/>
+                                <path d="M 0 -22 Q -8 -12 -12 -8 M 0 -22 Q 0 -12 0 -8 M 0 -22 Q 8 -12 12 -8" stroke="#E6A15C" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            </g>
+                            <g transform="translate(200, 115)">
+                                <path d="M 0 12 Q -22 12 -22 -8 Q -22 -22 0 -22 Q 22 -22 22 -8 Q 22 12 0 12 Z" fill="#FDFBF7" stroke="#8B4513" stroke-width="1.5"/>
+                                <path d="M 0 -22 Q -8 -12 -12 -8 M 0 -22 Q 0 -12 0 -8 M 0 -22 Q 8 -12 12 -8" stroke="#E6A15C" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            </g>
+                            <g transform="translate(260, 105)">
+                                <path d="M 0 12 Q -22 12 -22 -8 Q -22 -22 0 -22 Q 22 -22 22 -8 Q 22 12 0 12 Z" fill="#FDFBF7" stroke="#8B4513" stroke-width="1.5"/>
+                                <path d="M 0 -22 Q -8 -12 -12 -8 M 0 -22 Q 0 -12 0 -8 M 0 -22 Q 8 -12 12 -8" stroke="#E6A15C" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            </g>
+                            <!-- Steaming effects -->
+                            <path d="M 180 60 Q 175 40 185 25" stroke="url(#steam-grad-1)" stroke-width="5" stroke-linecap="round" fill="none"/>
+                            <path d="M 210 55 Q 205 35 215 20" stroke="url(#steam-grad-1)" stroke-width="6" stroke-linecap="round" fill="none"/>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-honeyYellow text-warmBrown text-xs font-bold px-2.5 py-1 rounded-md">Bữa Sáng Tiện Lợi</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-warmBrown">Bánh Bao Thịt Hành (Mini)</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2 line-clamp-2">Lớp vỏ bánh mềm mại, mịn màng ôm trọn nhân thịt xốt hành phi thơm lừng nức mũi.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-softGray flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-warmBrown/60 block">Hộp 10 chiếc mini</span>
+                        <span class="text-xl font-bold text-brickRed">55.000đ</span>
+                    </div>
+                    <button onclick="addToCart('Bánh Bao Thịt Hành (Mini)', 55000, 'hộp 10 chiếc')" class="bg-honeyYellow/10 text-warmBrown hover:bg-brickRed hover:text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-1.5">
+                        <i class="fas fa-plus text-xs"></i> Thêm ngay
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Bánh Bao Truyền Thống Cút Thịt -->
+            <div class="bg-white rounded-2xl p-4 border border-honeyYellow/15 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-softGray flex items-center justify-center">
+                        <svg viewBox="0 0 400 200" class="w-full h-full bg-[#FAF6EE]">
+                            <defs>
+                                <linearGradient id="steam-grad-2" x1="0%" y1="100%" x2="0%" y2="0%">
+                                    <stop offset="0%" stop-color="#E6A15C" stop-opacity="0.25"/>
+                                    <stop offset="100%" stop-color="#E6A15C" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Steamer basket -->
+                            <ellipse cx="200" cy="140" rx="140" ry="35" fill="#EADBC8" stroke="#D2B48C" stroke-width="4"/>
+                            <!-- Leaf base -->
+                            <path d="M 110 135 C 130 115 270 115 290 135 C 270 148 130 148 110 135 Z" fill="#A1C398" opacity="0.8"/>
+                            <!-- Large Bao -->
+                            <g transform="translate(200, 115)">
+                                <path d="M 0 28 Q -55 28 -55 -12 Q -55 -45 0 -45 Q 55 -45 55 -12 Q 55 28 0 28 Z" fill="#FDFBF7" stroke="#8B4513" stroke-width="2"/>
+                                <!-- Beautiful Fold Pleats -->
+                                <path d="M 0 -45 Q -18 -22 -28 -8" stroke="#E6A15C" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <path d="M 0 -45 Q -9 -22 -9 -8" stroke="#E6A15C" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <path d="M 0 -45 Q 0 -18 0 -4" stroke="#E6A15C" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <path d="M 0 -45 Q 9 -22 9 -8" stroke="#E6A15C" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <path d="M 0 -45 Q 18 -22 28 -8" stroke="#E6A15C" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <circle cx="0" cy="-44" r="5" fill="#E6A15C"/>
+                            </g>
+                            <!-- Heat waves -->
+                            <path d="M 190 45 Q 180 25 195 10" stroke="url(#steam-grad-2)" stroke-width="5" stroke-linecap="round" fill="none"/>
+                            <path d="M 215 40 Q 205 20 220 5" stroke="url(#steam-grad-2)" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-brickRed text-white text-xs font-bold px-2.5 py-1 rounded-md">Đậm Vị Truyền Thống</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-warmBrown">Bánh Bao Cút Thịt To</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2 line-clamp-2">Chuẩn vị tuổi thơ, ngập tràn nhân thịt heo tươi sạch hòa quyện với trứng cút mộc mạc thơm ngậy.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-softGray flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-warmBrown/60 block">Hộp 4 chiếc to ú nu</span>
+                        <span class="text-xl font-bold text-brickRed">60.000đ</span>
+                    </div>
+                    <button onclick="addToCart('Bánh Bao Cút Thịt To', 60000, 'hộp 4 chiếc')" class="bg-honeyYellow/10 text-warmBrown hover:bg-brickRed hover:text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-1.5">
+                        <i class="fas fa-plus text-xs"></i> Thêm ngay
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3: Bánh Bao Xá Xíu Phô Mai -->
+            <div class="bg-white rounded-2xl p-4 border border-honeyYellow/15 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-softGray flex items-center justify-center">
+                        <svg viewBox="0 0 400 200" class="w-full h-full bg-[#FAF6EE]">
+                            <!-- Cut bun left half -->
+                            <g transform="translate(145, 110)">
+                                <path d="M 0 32 Q -45 32 -45 -8 Q -45 -35 0 -35 Z" fill="#FDFBF7" stroke="#8B4513" stroke-width="2"/>
+                                <!-- Red Char Siu Pork filling -->
+                                <path d="M 0 -35 Q 15 -10 0 32 Z" fill="#D9381E"/>
+                                <circle cx="-6" cy="-4" r="8" fill="#8B4513" opacity="0.8"/>
+                                <circle cx="-16" cy="6" r="6" fill="#8B4513" opacity="0.8"/>
+                            </g>
+                            <!-- Cut bun right half -->
+                            <g transform="translate(255, 110)">
+                                <path d="M 0 32 Q 45 32 45 -8 Q 45 -35 0 -35 Z" fill="#FDFBF7" stroke="#8B4513" stroke-width="2"/>
+                                <!-- Red Char Siu Pork filling -->
+                                <path d="M 0 -35 Q -15 -10 0 32 Z" fill="#D9381E"/>
+                                <circle cx="6" cy="-4" r="8" fill="#8B4513" opacity="0.8"/>
+                                <circle cx="16" cy="6" r="6" fill="#8B4513" opacity="0.8"/>
+                            </g>
+                            <!-- Stretchy melting golden cheese strings -->
+                            <path d="M 145 -3 Q 200 -18 255 -3" stroke="#FFE17D" stroke-width="7" stroke-linecap="round" fill="none"/>
+                            <path d="M 145 12 Q 200 6 255 12" stroke="#FFE17D" stroke-width="5" stroke-linecap="round" fill="none"/>
+                            <path d="M 145 -12 Q 200 -8 255 -12" stroke="#FFE17D" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            <!-- Soft cheese gloss -->
+                            <path d="M 175 -8 Q 200 -12 225 -8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">Phô Mai Kéo Sợi</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-warmBrown">Bánh Bao Xá Xíu Phô Mai</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2 line-clamp-2">Nhân thịt xá xíu xốt đậm đà kết hợp cùng những sợi phô mai kéo dài dẻo mịn béo ngậy khó cưỡng.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-softGray flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-warmBrown/60 block">Hộp 4 chiếc to</span>
+                        <span class="text-xl font-bold text-brickRed">75.000đ</span>
+                    </div>
+                    <button onclick="addToCart('Bánh Bao Xá Xíu Phô Mai', 75000, 'hộp 4 chiếc')" class="bg-honeyYellow/10 text-warmBrown hover:bg-brickRed hover:text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-1.5">
+                        <i class="fas fa-plus text-xs"></i> Thêm ngay
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4: Bánh Su Kem Mát Lạnh -->
+            <div class="bg-white rounded-2xl p-4 border border-honeyYellow/15 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-softGray flex items-center justify-center">
+                        <svg viewBox="0 0 400 200" class="w-full h-full bg-[#FAF6EE]">
+                            <defs>
+                                <radialGradient id="cream-grad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="100%" stop-color="#FFEFA6"/>
+                                </radialGradient>
+                                <linearGradient id="puff-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#E6A15C"/>
+                                    <stop offset="100%" stop-color="#8B4513"/>
+                                </linearGradient>
+                            </defs>
+                            <g transform="translate(200, 105)">
+                                <!-- Bottom puff half -->
+                                <path d="M -60 10 C -60 40 60 40 60 10 C 60 -5 -60 -5 -60 10 Z" fill="url(#puff-grad)" stroke="#3D2513" stroke-width="2"/>
+                                <!-- Thick delicious custard cream layer -->
+                                <path d="M -50 5 C -55 -15 -35 -25 -20 -15 C -10 -25 10 -25 20 -15 C 35 -25 55 -15 50 5 Z" fill="url(#cream-grad)" stroke="#E6A15C" stroke-width="1.5"/>
+                                <!-- Top puff half cap -->
+                                <path d="M -55 -10 C -55 -45 55 -45 55 -10 C 55 -1 55 5 -55 5 Z" fill="url(#puff-grad)" stroke="#3D2513" stroke-width="2"/>
+                                <!-- Textures and highlights -->
+                                <path d="M -30 -30 Q -10 -35 15 -28" stroke="#FDFBF7" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
+                                <path d="M -40 -18 Q -20 -15 0 -22" stroke="#8B4513" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+                                <!-- Sugar powdered sprinkles -->
+                                <circle cx="-20" cy="-35" r="1.5" fill="#FDFBF7"/>
+                                <circle cx="10" cy="-38" r="1.2" fill="#FDFBF7"/>
+                                <circle cx="25" cy="-25" r="1.5" fill="#FDFBF7"/>
+                                <circle cx="-5" cy="-28" r="1" fill="#FDFBF7"/>
+                                <circle cx="-35" cy="-22" r="1.5" fill="#FDFBF7"/>
+                            </g>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">Mát Lạnh Cuốn Hút</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-warmBrown">Bánh Su Kem Mát Lạnh</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2 line-clamp-2">Vỏ bánh mỏng tang vàng ươm, lớp nhân kem tươi mát lịm ít ngọt, cắn nhẹ một cái là ngập ngụa tan chảy.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-softGray flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-warmBrown/60 block">Hộp 10 chiếc xinh xắn</span>
+                        <span class="text-xl font-bold text-brickRed">45.000đ</span>
+                    </div>
+                    <button onclick="addToCart('Bánh Su Kem Mát Lạnh', 45000, 'hộp 10 chiếc')" class="bg-honeyYellow/10 text-warmBrown hover:bg-brickRed hover:text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-1.5">
+                        <i class="fas fa-plus text-xs"></i> Thêm ngay
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 5: Tart Trứng Cao Cấp -->
+            <div class="bg-white rounded-2xl p-4 border border-honeyYellow/15 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-softGray flex items-center justify-center">
+                        <svg viewBox="0 0 400 200" class="w-full h-full bg-[#FAF6EE]">
+                            <defs>
+                                <linearGradient id="crust-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#E6A15C"/>
+                                    <stop offset="100%" stop-color="#8B4513"/>
+                                </linearGradient>
+                                <radialGradient id="egg-grad" cx="45%" cy="40%" r="60%">
+                                    <stop offset="0%" stop-color="#FFEB60"/>
+                                    <stop offset="70%" stop-color="#FFAE19"/>
+                                    <stop offset="100%" stop-color="#D97706"/>
+                                </radialGradient>
+                            </defs>
+                            <g transform="translate(200, 105)">
+                                <!-- Fluted Custard Crust with golden crispy segments -->
+                                <path d="M -80 0 C -80 45 80 45 80 0 C 90 -20 80 -30 65 -30 C 55 -30 45 -20 35 -30 C 25 -30 15 -20 0 -30 C -15 -20 -25 -30 -35 -30 C -45 -20 -55 -30 -65 -30 C -80 -30 -90 -20 -80 0 Z" fill="url(#crust-grad)" stroke="#3D2513" stroke-width="2"/>
+                                <!-- Creamy sweet egg filling -->
+                                <ellipse cx="0" cy="-5" rx="65" ry="22" fill="url(#egg-grad)" stroke="#E6A15C" stroke-width="1"/>
+                                <!-- Rich brown caramelization dots -->
+                                <ellipse cx="-20" cy="-8" rx="12" ry="5" fill="#5C2E0B" opacity="0.85"/>
+                                <ellipse cx="-18" cy="-8" rx="8" ry="3" fill="#2E1400"/>
+                                <ellipse cx="25" cy="-3" rx="15" ry="6" fill="#8B4513" opacity="0.8"/>
+                                <ellipse cx="23" cy="-3" rx="10" ry="4" fill="#5C2E0B"/>
+                                <circle cx="5" cy="-12" r="3" fill="#8B4513" opacity="0.7"/>
+                                <!-- Glossy light reflection -->
+                                <path d="M -45 -10 Q -30 -16 0 -14" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+                            </g>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-yellow-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">Vỏ Giòn Tan</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-warmBrown">Tart Trứng Cao Cấp</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2 line-clamp-2">Vỏ ngàn lớp giòn rụm bên ngoài kết hợp hoàn hảo cùng nhân trứng bên trong mướt mịn ngậy béo thơm.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-softGray flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-warmBrown/60 block">Hộp 10 chiếc giòn béo</span>
+                        <span class="text-xl font-bold text-brickRed">65.000đ</span>
+                    </div>
+                    <button onclick="addToCart('Tart Trứng Cao Cấp', 65000, 'hộp 10 chiếc')" class="bg-honeyYellow/10 text-warmBrown hover:bg-brickRed hover:text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-1.5">
+                        <i class="fas fa-plus text-xs"></i> Thêm ngay
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 6: Bánh Chuối Yến Mạch Không Đường -->
+            <div class="bg-white rounded-2xl p-4 border border-honeyYellow/15 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-softGray flex items-center justify-center">
+                        <svg viewBox="0 0 400 200" class="w-full h-full bg-[#FAF6EE]">
+                            <defs>
+                                <linearGradient id="banana-cake-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#A0522D"/>
+                                    <stop offset="100%" stop-color="#5C2E0B"/>
+                                </linearGradient>
+                            </defs>
+                            <g transform="translate(200, 100)">
+                                <!-- Delicious cake slice shape -->
+                                <path d="M -80 20 L -40 -30 L 60 -30 L 20 20 Z" fill="url(#banana-cake-grad)" stroke="#3D2513" stroke-width="2"/>
+                                <path d="M -80 20 L 20 20 L 20 45 L -80 45 Z" fill="#8B4513" stroke="#3D2513" stroke-width="2"/>
+                                <path d="M 20 20 L 60 -30 L 60 -5 L 20 45 Z" fill="#5C2E0B" stroke="#3D2513" stroke-width="2"/>
+                                <!-- Sweet banana piece on top 1 -->
+                                <g transform="translate(-15, -10) rotate(-15)">
+                                    <ellipse cx="0" cy="0" rx="18" ry="12" fill="#FFF2CC" stroke="#D9A05B" stroke-width="1.5"/>
+                                    <circle cx="0" cy="0" r="4" fill="#D9A05B" opacity="0.6"/>
+                                    <line x1="-8" y1="0" x2="8" y2="0" stroke="#8B4513" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+                                </g>
+                                <!-- Sweet banana piece on top 2 -->
+                                <g transform="translate(20, -5) rotate(15)">
+                                    <ellipse cx="0" cy="0" rx="18" ry="12" fill="#FFF2CC" stroke="#D9A05B" stroke-width="1.5"/>
+                                    <circle cx="0" cy="0" r="4" fill="#D9A05B" opacity="0.6"/>
+                                    <line x1="-8" y1="0" x2="8" y2="0" stroke="#8B4513" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+                                </g>
+                                <!-- Sprinkle organic oat flakes -->
+                                <rect x="-55" y="-15" width="8" height="3" rx="1.5" fill="#FDFBF7" transform="rotate(25 -55 -15)"/>
+                                <rect x="-35" y="-5" width="10" height="4" rx="2" fill="#FDFBF7" transform="rotate(-15 -35 -5)"/>
+                                <rect x="0" y="-22" width="7" height="3" rx="1.5" fill="#FDFBF7" transform="rotate(45 0 -22)"/>
+                                <rect x="35" y="-20" width="9" height="3.5" rx="1.5" fill="#FDFBF7" transform="rotate(-30 35 -20)"/>
+                                <!-- Granular bread texture -->
+                                <circle cx="-60" cy="30" r="1.5" fill="#E6A15C"/>
+                                <circle cx="-40" cy="35" r="2" fill="#3D2513"/>
+                                <circle cx="-10" cy="28" r="1.5" fill="#E6A15C"/>
+                                <circle cx="5" cy="38" r="2" fill="#3D2513"/>
+                            </g>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">Eat Clean / Healthy</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-warmBrown">Chuối Yến Mạch Không Đường</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2 line-clamp-2">Độ ngọt hoàn toàn tự nhiên từ chuối chín nướng thơm lừng, giàu chất xơ yến mạch, không lo béo tốt cho sức khỏe.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-softGray flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-warmBrown/60 block">Ổ bánh mộc mạc thơm ngậy</span>
+                        <span class="text-xl font-bold text-brickRed">55.000đ</span>
+                    </div>
+                    <button onclick="addToCart('Bánh Chuối Yến Mạch Không Đường', 55000, 'ổ bánh')" class="bg-honeyYellow/10 text-warmBrown hover:bg-brickRed hover:text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-1.5">
+                        <i class="fas fa-plus text-xs"></i> Thêm ngay
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 7: Caramen Handmade Mịn Mướt -->
+            <div class="bg-white rounded-2xl p-4 border border-honeyYellow/15 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group md:col-span-2 lg:col-span-1">
+                <div>
+                    <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-softGray flex items-center justify-center">
+                        <svg viewBox="0 0 400 200" class="w-full h-full bg-[#FAF6EE]">
+                            <defs>
+                                <linearGradient id="caramel-sauce" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#5C2E0B"/>
+                                    <stop offset="60%" stop-color="#8B4513"/>
+                                    <stop offset="100%" stop-color="#D9381E"/>
+                                </linearGradient>
+                                <linearGradient id="pudding-body" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFF8D6"/>
+                                    <stop offset="100%" stop-color="#FFE391"/>
+                                </linearGradient>
+                            </defs>
+                            <g transform="translate(200, 100)">
+                                <!-- Vintage Dessert Plate -->
+                                <ellipse cx="0" cy="40" rx="110" ry="20" fill="#EADBC8" stroke="#D2B48C" stroke-width="2"/>
+                                <ellipse cx="0" cy="37" rx="98" ry="15" fill="#FDFBF7"/>
+                                <!-- Caramel Jelly / Flan Pudding Body -->
+                                <path d="M -50 25 L -35 -20 C -35 -20 35 -20 35 -20 L 50 25 Z" fill="url(#pudding-body)" stroke="#8B4513" stroke-width="1.5"/>
+                                <path d="M -50 25 C -50 40 50 40 50 25 Z" fill="url(#pudding-body)"/>
+                                <!-- Glazed sauce on top cap -->
+                                <ellipse cx="0" cy="-20" rx="36" ry="12" fill="url(#caramel-sauce)" stroke="#5C2E0B" stroke-width="1"/>
+                                <!-- Decadent sauce drip streams -->
+                                <path d="M -30 -16 C -32 -5 -25 5 -25 10 C -25 15 -30 15 -30 10 C -30 0 -35 -10 -35 -16 Z" fill="url(#caramel-sauce)"/>
+                                <path d="M -5 -10 C -5 5 5 15 5 25 C 5 32 0 34 -3 30 C -2 20 -12 5 -10 -10 Z" fill="url(#caramel-sauce)"/>
+                                <path d="M 25 -15 C 28 -5 32 5 30 12 C 28 17 24 12 25 5 C 26 -5 20 -12 20 -15 Z" fill="url(#caramel-sauce)"/>
+                                <!-- Golden mirror pool under flan -->
+                                <ellipse cx="0" cy="35" rx="70" ry="10" fill="url(#caramel-sauce)" opacity="0.85"/>
+                                <ellipse cx="10" cy="36" rx="50" ry="6" fill="#D9381E" opacity="0.3"/>
+                                <!-- Highlight sheen -->
+                                <path d="M -42 15 Q -38 0 -30 -10" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.65"/>
+                            </g>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-purple-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">Mịn Mượt Như Lụa</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-warmBrown">Caramen Handmade</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2 line-clamp-2">Lớp caramen mịn mướt mỏng mịn như lụa, hòa quện với vị đắng nhẹ tinh tế của mật mía cà phê cô đặc.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-softGray flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-warmBrown/60 block">Set 10 hũ mát lịm</span>
+                        <span class="text-xl font-bold text-brickRed">75.000đ</span>
+                    </div>
+                    <button onclick="addToCart('Caramen Handmade (Set 10 hũ)', 75000, 'set 10 hũ')" class="bg-honeyYellow/10 text-warmBrown hover:bg-brickRed hover:text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-1.5">
+                        <i class="fas fa-plus text-xs"></i> Thêm ngay
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROCESS / TIMELINE SECTION -->
+    <section id="how-it-works" class="bg-softGray py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brickRed font-semibold text-sm tracking-widest uppercase">Quy Trình Minh Bạch</span>
+                <h2 class="text-3xl md:text-4xl font-serif text-warmBrown mt-2">Bánh Đến Tay Vẫn Còn Ấm Nóng</h2>
+                <div class="w-16 h-1 bg-honeyYellow mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Khung Timeline 3 bước dễ thương -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Đường nối dài trên PC -->
+                <div class="hidden md:block absolute top-1/3 left-[15%] right-[15%] h-0.5 border-t-2 border-dashed border-honeyYellow/30 -z-10"></div>
+                
+                <!-- Bước 1 -->
+                <div class="bg-white p-8 rounded-2xl text-center shadow-sm relative border border-honeyYellow/10">
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-honeyYellow text-warmBrown w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg border-4 border-cream">
+                        1
+                    </div>
+                    <div class="w-16 h-16 bg-honeyYellow/15 text-brickRed rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-serif text-warmBrown">Chốt Đơn & Nhào Bột</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2">Bạn chốt đơn, tiệm bánh mới bắt đầu thực hiện nhào nặn. Tuyệt đối không có chuyện lưu trữ hàng đông lạnh cũ lâu ngày.</p>
+                </div>
+
+                <!-- Bước 2 -->
+                <div class="bg-white p-8 rounded-2xl text-center shadow-sm relative border border-honeyYellow/10">
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-honeyYellow text-warmBrown w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg border-4 border-cream">
+                        2
+                    </div>
+                    <div class="w-16 h-16 bg-honeyYellow/15 text-brickRed rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-fire-burner"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-serif text-warmBrown">Nướng/Hấp Hỏa Tốc</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2">Bánh được căn chỉnh nướng, hấp chuẩn độ nhiệt bởi đầu bếp lâu năm, đóng gói bọc màng giữ nhiệt thân thiện môi trường.</p>
+                </div>
+
+                <!-- Bước 3 -->
+                <div class="bg-white p-8 rounded-2xl text-center shadow-sm relative border border-honeyYellow/10">
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-honeyYellow text-warmBrown w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg border-4 border-cream">
+                        3
+                    </div>
+                    <div class="w-16 h-16 bg-honeyYellow/15 text-brickRed rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-serif text-warmBrown">Ship Tận Tay Khách</h3>
+                    <p class="text-sm text-warmBrown/75 mt-2">Giao hỏa tốc nội thành trong ngày, bánh giao tới tay bạn luôn ấm áp thơm lừng hoặc mát lịm chuẩn vị nguyên bản.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMBOS SECTION WITH PRICING & INCENTIVES -->
+    <section id="combos" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-brickRed font-semibold text-sm tracking-widest uppercase">Ưu Đãi Đặc Biệt</span>
+            <h2 class="text-3xl md:text-4xl font-serif text-warmBrown mt-2">Combo Vị Ngon Đầy Đặn - Giá Thơm</h2>
+            <div class="w-16 h-1 bg-honeyYellow mx-auto mt-4 rounded-full"></div>
+            <p class="text-warmBrown/70 mt-3 font-light">Bật mí các gói phối hợp bánh đầy tràn, giúp tối ưu chi phí cho cả gia đình hay tiệc họp mặt.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            
+            <!-- Gói Ăn Thử -->
+            <div class="bg-white rounded-2xl p-8 border border-honeyYellow/15 flex flex-col justify-between transition-all duration-300 hover:shadow-lg">
+                <div>
+                    <span class="text-warmBrown/60 text-xs font-bold uppercase tracking-widest">Dành Cho Cá Nhân</span>
+                    <h3 class="text-2xl font-serif text-warmBrown mt-2">Bánh Lẻ Trải Nghiệm</h3>
+                    <p class="text-sm text-warmBrown/70 mt-3">Chọn bất kỳ hũ bánh hoặc hộp lẻ nào để thưởng thức vị ngon trong không gian thư giãn yên tĩnh.</p>
+                    <div class="my-6">
+                        <span class="text-3xl font-bold text-warmBrown">Giá Gốc</span>
+                        <span class="text-sm text-warmBrown/50 block">Chỉ từ 45k - 75k / món bánh</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-warmBrown/80 border-t border-softGray pt-6">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Chọn món tùy thích không giới hạn</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Hàng làm mới ngay sau khi đặt</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Thích hợp ăn vặt nếm thử</li>
+                    </ul>
+                </div>
+                <div class="mt-8">
+                    <a href="#menu" class="block text-center bg-softGray text-warmBrown font-semibold py-3 rounded-xl transition hover:bg-honeyYellow/20">Xem thực đơn ngay</a>
+                </div>
+            </div>
+
+            <!-- Gói Tiệc Trà Chiều (HOT - BEST SELLER) -->
+            <div class="bg-white rounded-2xl p-8 border-2 border-brickRed flex flex-col justify-between relative transform lg:-translate-y-4 shadow-xl transition-all duration-300 hover:shadow-2xl">
+                <span class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brickRed text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-md">
+                    <i class="fas fa-fire mr-1"></i> Bán Chạy Nhất
+                </span>
+                <div>
+                    <span class="text-brickRed text-xs font-bold uppercase tracking-widest">Tiệc Ngọt Đậm Vị</span>
+                    <h3 class="text-2xl font-serif text-warmBrown mt-2">Combo "Tiệc Trà Chiều"</h3>
+                    <p class="text-sm text-warmBrown/70 mt-3">Hương vị hài hòa kết hợp giữa độ giòn tan ngọt ngậy của tart trứng, mềm mướt caramen và kem tươi mát mát.</p>
+                    <div class="my-6 flex items-baseline space-x-2">
+                        <span class="text-4xl font-bold text-brickRed">175.000đ</span>
+                        <span class="text-sm text-warmBrown/50 line-through">185.000đ</span>
+                    </div>
+                    
+                    <!-- Phần quà tặng kèm cực kỳ hấp dẫn -->
+                    <div class="bg-honeyYellow/10 border border-honeyYellow/20 p-3 rounded-xl mb-6 flex items-center space-x-2">
+                        <span class="text-2xl">🎁</span>
+                        <div>
+                            <span class="block text-xs font-bold text-warmBrown">QUÀ TẶNG KÈM</span>
+                            <span class="text-xs text-warmBrown/80">Tặng thêm 01 Bánh chuối yến mạch nhỏ thơm ngon.</span>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3 text-sm text-warmBrown/80 border-t border-softGray pt-6">
+                        <li><i class="fas fa-check text-brickRed mr-2"></i>01 Hộp Su Kem Mát Lạnh (10 chiếc)</li>
+                        <li><i class="fas fa-check text-brickRed mr-2"></i>01 Hộp Tart Trứng Cao Cấp (10 chiếc)</li>
+                        <li><i class="fas fa-check text-brickRed mr-2"></i>01 Set Caramen Handmade (10 hũ)</li>
+                    </ul>
+                </div>
+                <div class="mt-8">
+                    <button onclick="applyCombo('Combo Tiệc Trà Chiều', 175000)" class="w-full text-center bg-brickRed text-white font-semibold py-3.5 rounded-xl transition hover:bg-red-700 shadow-lg shadow-brickRed/20">Chọn mua Combo này</button>
+                </div>
+            </div>
+
+            <!-- Gói Bữa Sáng Năng Lượng -->
+            <div class="bg-white rounded-2xl p-8 border border-honeyYellow/15 flex flex-col justify-between transition-all duration-300 hover:shadow-lg">
+                <div>
+                    <span class="text-warmBrown/60 text-xs font-bold uppercase tracking-widest">Bữa Sáng Dinh Dưỡng</span>
+                    <h3 class="text-2xl font-serif text-warmBrown mt-2">"Bữa Sáng Năng Lượng"</h3>
+                    <p class="text-sm text-warmBrown/70 mt-3">Sự phối hợp tinh tế đầy đủ tinh bột, đạm cho cả ngày dài dồi dào sức sống tràn trề hứng khởi.</p>
+                    <div class="my-6 flex items-baseline space-x-2">
+                        <span class="text-3xl font-bold text-warmBrown">110.000đ</span>
+                        <span class="text-sm text-warmBrown/50 line-through">115.000đ</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-warmBrown/80 border-t border-softGray pt-6">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>01 Hộp Bánh Bao Truyền Thống (4 chiếc to)</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>01 Ổ Bánh Chuối Yến Mạch (Không đường)</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Đủ dưỡng chất cho 3-4 người ăn</li>
+                    </ul>
+                </div>
+                <div class="mt-8">
+                    <button onclick="applyCombo('Combo Bữa Sáng Năng Lượng', 110000)" class="w-full text-center bg-honeyYellow text-warmBrown hover:bg-warmBrown hover:text-white font-semibold py-3 rounded-xl transition-all">Chọn mua Combo này</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQS ACCORDION SECTION -->
+    <section id="faqs" class="bg-softGray py-16 md:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="text-brickRed font-semibold text-sm tracking-widest uppercase">Hỏi Đáp</span>
+                <h2 class="text-3xl font-serif text-warmBrown mt-2">Khách Hàng Thường Băn Khoăn</h2>
+                <div class="w-16 h-1 bg-honeyYellow mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Khung Accordion các câu hỏi -->
+            <div class="space-y-4">
+                
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-honeyYellow/10 overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(1)">
+                        <span class="font-semibold text-warmBrown pr-4 text-base sm:text-lg">Bánh làm handmade có để qua đêm được không?</span>
+                        <span id="faq-icon-1" class="text-honeyYellow transition-transform duration-300 transform"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div id="faq-answer-1" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-sm text-warmBrown/80 border-t border-softGray pt-4 leading-relaxed">
+                            Dạ, bánh bao và bánh chuối yến mạch của tiệm có thể bảo quản trong tủ mát từ 2-3 ngày, khi ăn bạn chỉ cần hấp nhẹ lại hoặc quay lò vi sóng 1-2 phút là ngon ấm như mới. Còn bánh su kem và caramen thì ngon nhất khi thưởng thức lạnh trong ngày nha quý khách!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-honeyYellow/10 overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(2)">
+                        <span class="font-semibold text-warmBrown pr-4 text-base sm:text-lg">Tiệm có giao bánh đi các tỉnh lân cận ngoài Hà Nội không?</span>
+                        <span id="faq-icon-2" class="text-honeyYellow transition-transform duration-300 transform"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div id="faq-answer-2" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-sm text-warmBrown/80 border-t border-softGray pt-4 leading-relaxed">
+                            Dạ, vì tinh thần giữ nguyên hương vị mộc mạc tươi rói không sử dụng bất kỳ chất bảo quản phụ gia nào, tiệm hiện tại chỉ giao hỏa tốc bằng shipper công nghệ trong nội thành khu vực Hà Nội để bảo toàn chất lượng bánh tốt nhất tới tận tay quý khách thôi ạ.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-xl shadow-sm border border-honeyYellow/10 overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(3)">
+                        <span class="font-semibold text-warmBrown pr-4 text-base sm:text-lg">Mình cần đặt bánh trước bao lâu thì sẽ nhận được bánh?</span>
+                        <span id="faq-icon-3" class="text-honeyYellow transition-transform duration-300 transform"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div id="faq-answer-3" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-sm text-warmBrown/80 border-t border-softGray pt-4 leading-relaxed">
+                            Quý khách nên đặt trước tầm 2-3 tiếng để đầu bếp bên em căn giờ chuẩn nhào bột, hấp bánh và nướng ra lò mẻ mới toanh kịp giờ ship hỏa tốc cho mình nha. Như vậy hương vị đạt tới điểm ngon ưng ý nhất ạ.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE ORDER FORM WITH TOTAL PRICE CALCULATION -->
+    <section id="dat-hang" class="py-16 md:py-24 relative overflow-hidden bg-cream">
+        <!-- Background vân tròn mềm ấm trang nhã -->
+        <div class="absolute inset-y-0 right-0 w-1/2 bg-honeyYellow/5 rounded-l-[100px] pointer-events-none z-0"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Cột trái: Thông điệp khích lệ tâm lý mua ngay -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brickRed font-bold text-sm tracking-widest uppercase">Nhanh Tay Kẻo Hết</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif text-warmBrown">Thưởng Thức Hương Vị Nóng Hổi Ngay Chiều Nay!</h2>
+                    
+                    <!-- Đồng hồ đếm ngược mẻ bánh -->
+                    <div class="bg-white p-6 rounded-2xl shadow-md border border-honeyYellow/10 space-y-3">
+                        <div class="text-xs font-semibold text-warmBrown/60 uppercase tracking-widest">Mẻ bánh tươi tiếp theo ra lò sau:</div>
+                        <div class="flex items-center space-x-3 text-center">
+                            <div>
+                                <span id="timer-min" class="block text-3xl font-extrabold text-brickRed font-serif">45</span>
+                                <span class="text-[10px] text-warmBrown/60 uppercase font-medium">Phút</span>
+                            </div>
+                            <span class="text-2xl font-bold text-brickRed">:</span>
+                            <div>
+                                <span id="timer-sec" class="block text-3xl font-extrabold text-brickRed font-serif">00</span>
+                                <span class="text-[10px] text-warmBrown/60 uppercase font-medium">Giây</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-warmBrown/75 italic">* Số lượng handmade giới hạn theo ngày để đảm bảo trọn vị thơm mềm hoàn mỹ nhất.</p>
+                    </div>
+
+                    <!-- Chứng nhận an tâm -->
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl text-honeyYellow"><i class="fas fa-shield-halved"></i></span>
+                            <span class="text-sm font-medium text-warmBrown">Cam kết nguyên liệu chuẩn organic sạch sẽ 100%</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl text-honeyYellow"><i class="fas fa-box-open"></i></span>
+                            <span class="text-sm font-medium text-warmBrown">Hộp giấy tái chế giữ ấm an toàn cho sức khỏe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Form đặt bánh tích hợp giỏ hàng tự động tính tiền -->
+                <div class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl shadow-xl border border-honeyYellow/15">
+                    <h3 class="text-2xl font-serif font-bold text-warmBrown mb-2">Đăng Ký Đơn Đặt Bánh</h3>
+                    <p class="text-xs text-warmBrown/60 mb-6">Hãy hoàn thiện thông tin để chúng mình giao những mẻ bánh ngon lành nhất đến tay bạn.</p>
+                    
+                    <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Họ tên -->
+                            <div>
+                                <label class="block text-xs font-semibold text-warmBrown/80 mb-1.5" for="fullname">Họ và Tên quý khách *</label>
+                                <input class="w-full px-4 py-3 rounded-xl border border-honeyYellow/20 focus:border-brickRed focus:ring-1 focus:ring-brickRed outline-none transition text-sm text-warmBrown" type="text" id="fullname" placeholder="Nguyễn Văn A" required>
+                            </div>
+                            <!-- SĐT -->
+                            <div>
+                                <label class="block text-xs font-semibold text-warmBrown/80 mb-1.5" for="phone">Số Điện Thoại nhận bánh *</label>
+                                <input class="w-full px-4 py-3 rounded-xl border border-honeyYellow/20 focus:border-brickRed focus:ring-1 focus:ring-brickRed outline-none transition text-sm text-warmBrown" type="tel" id="phone" placeholder="0901234567" pattern="[0-9]{10}" title="Vui lòng nhập đúng định dạng số điện thoại 10 chữ số" required>
+                            </div>
+                        </div>
+
+                        <!-- Địa chỉ giao bánh -->
+                        <div>
+                            <label class="block text-xs font-semibold text-warmBrown/80 mb-1.5" for="address">Địa Chỉ giao hàng hỏa tốc (Hà Nội) *</label>
+                            <input class="w-full px-4 py-3 rounded-xl border border-honeyYellow/20 focus:border-brickRed focus:ring-1 focus:ring-brickRed outline-none transition text-sm text-warmBrown" type="text" id="address" placeholder="Số nhà, ngõ/ngách, tên đường, quận..." required>
+                        </div>
+
+                        <!-- Danh sách bánh đã chọn hiển thị động -->
+                        <div class="bg-softGray/50 rounded-2xl p-4 border border-honeyYellow/10 space-y-3">
+                            <span class="block text-xs font-bold text-warmBrown uppercase tracking-wider">Danh Sách Bánh Đã Chọn</span>
+                            
+                            <div id="cart-items-list" class="space-y-2 max-h-44 overflow-y-auto pr-1">
+                                <!-- Chèn danh sách động bằng JS -->
+                                <p class="text-xs text-warmBrown/50 py-2 italic text-center">Chưa có bánh nào được chọn. Hãy cuộn lên danh sách menu bấm nút "Thêm ngay" nhé!</p>
+                            </div>
+
+                            <div class="pt-3 border-t border-honeyYellow/10 flex justify-between items-center">
+                                <span class="text-xs font-bold text-warmBrown">TỔNG TIỀN ĐƠN HÀNG:</span>
+                                <span id="form-total-price" class="text-lg font-extrabold text-brickRed">0đ</span>
+                            </div>
+                        </div>
+
+                        <!-- Lời nhắn thêm -->
+                        <div>
+                            <label class="block text-xs font-semibold text-warmBrown/80 mb-1.5" for="note">Lời nhắn gửi gắm cho bếp (Tùy chọn)</label>
+                            <textarea class="w-full px-4 py-2.5 rounded-xl border border-honeyYellow/20 focus:border-brickRed focus:ring-1 focus:ring-brickRed outline-none transition text-sm text-warmBrown resize-none h-20" id="note" placeholder="Ví dụ: Bánh bao hấp nóng trước khi giao, su kem giao trước 4 giờ chiều nhé..."></textarea>
+                        </div>
+
+                        <!-- Nút gửi hoàn chỉnh đơn hàng -->
+                        <button type="submit" class="w-full bg-brickRed text-white py-4 rounded-xl font-bold text-base transition-all duration-300 hover:bg-red-700 shadow-lg shadow-brickRed/20 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center space-x-2">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>GỬI ĐƠN HÀNG - NHẬN BÁNH NÓNG HỔI</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SUCCESS CONFIRMATION MODAL -->
+    <div id="success-modal" class="fixed inset-0 bg-warmBrown/80 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-cream max-w-md w-full mx-4 rounded-3xl p-8 border-2 border-honeyYellow text-center shadow-2xl relative transform scale-90 transition-all duration-300" id="success-modal-content">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl shadow-inner">
+                <i class="fas fa-check-double"></i>
+            </div>
+            <h4 class="text-2xl font-serif font-bold text-warmBrown mb-2">Đặt Bánh Thành Công!</h4>
+            <p class="text-sm text-warmBrown/80 leading-relaxed mb-6">
+                Cảm ơn quý khách <span id="modal-cust-name" class="font-bold text-brickRed">...</span> đã trao niềm tin gửi gắm bếp bánh nhà mình. Đơn hàng trị giá <span id="modal-cust-price" class="font-bold text-brickRed">...</span> đang được chuyển giao bộ phận chế biến để chuẩn bị mẻ bánh tươi hỏa tốc ra lò!
+            </p>
+            <div class="space-y-2 text-xs text-warmBrown/60 border-t border-softGray pt-4 mb-6">
+                <p><i class="fas fa-phone-alt mr-1 text-honeyYellow"></i> SĐT nhận bánh: <span id="modal-cust-phone" class="font-medium text-warmBrown">...</span></p>
+                <p><i class="fas fa-map-marker-alt mr-1 text-honeyYellow"></i> Giao tới: <span id="modal-cust-addr" class="font-medium text-warmBrown">...</span></p>
+            </div>
+            <button onclick="closeSuccessModal()" class="w-full bg-warmBrown text-white font-bold py-3 rounded-xl hover:bg-brickRed transition-all duration-300">
+                Tuyệt vời, cảm ơn tiệm bánh!
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-warmBrown text-cream/90 pt-12 pb-8 border-t border-honeyYellow/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Về tiệm bánh -->
+                <div class="space-y-4">
+                    <span class="text-xl font-bold font-serif text-white tracking-wide flex items-center gap-2">
+                        🥐 Bếp <span class="text-honeyYellow">Ngọc</span>
+                    </span>
+                    <p class="text-xs text-cream/70 leading-relaxed">
+                        Chuyên bánh ngọt, bánh mặn handmade chuẩn phong cách mộc mạc, làm tươi mỗi ngày đáp ứng sự thơm ngậy tự nhiên cho sức khỏe gia đình Việt.
+                    </p>
+                </div>
+                <!-- Liên hệ -->
+                <div class="space-y-3">
+                    <h5 class="text-sm font-bold uppercase text-white tracking-widest">Tiệm Bánh Ngọc</h5>
+                    <p class="text-xs text-cream/80"><i class="fas fa-map-marker-alt text-honeyYellow mr-2"></i> Ngõ 8x Phố Vạn Phúc, Ba Đình, Hà Nội</p>
+                    <p class="text-xs text-cream/80"><i class="fas fa-phone-alt text-honeyYellow mr-2"></i> 09xx.xxx.xxx (Zalo tư vấn)</p>
+                    <p class="text-xs text-cream/80"><i class="fas fa-envelope text-honeyYellow mr-2"></i> tiembanhngoc@gmail.com</p>
+                </div>
+                <!-- Khung giờ đỏ lửa -->
+                <div class="space-y-3">
+                    <h5 class="text-sm font-bold uppercase text-white tracking-widest">Khung Giờ Đỏ Lửa</h5>
+                    <p class="text-xs text-cream/80"><i class="fas fa-clock text-honeyYellow mr-2"></i> Thứ Hai - Chủ Nhật: 7:00 - 20:00</p>
+                    <p class="text-xs text-cream/80"><i class="fas fa-hourglass-half text-honeyYellow mr-2"></i> Hấp/Nướng liên tiếp các mẻ bánh mới trong ngày</p>
+                </div>
+                <!-- Theo dõi chúng tôi -->
+                <div class="space-y-3">
+                    <h5 class="text-sm font-bold uppercase text-white tracking-widest">Ghé Thăm Chúng Tôi</h5>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-8 h-8 rounded-full bg-cream/10 flex items-center justify-center text-sm text-cream hover:bg-honeyYellow hover:text-warmBrown transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-cream/10 flex items-center justify-center text-sm text-cream hover:bg-honeyYellow hover:text-warmBrown transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-cream/10 flex items-center justify-center text-sm text-cream hover:bg-honeyYellow hover:text-warmBrown transition-all"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-cream/10 pt-6 text-center text-xs text-cream/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 Bếp Bánh Ngọc Handmade. Toàn bộ bánh sạch cho mọi nhà.</p>
+                <div class="space-x-4">
+                    <a href="#" class="hover:underline">Điều khoản</a>
+                    <a href="#" class="hover:underline">Bảo mật</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT CONTROLLER -->
+    <script>
+        // State giỏ hàng toàn cục
+        const state = {
+            cart: [],
+            appliedCombo: null,
+            timerMinutes: 45,
+            timerSeconds: 0
+        };
+
+        // --- HÀM THÔNG BÁO TOAST TRỰC QUAN ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl shadow-lg border text-sm font-semibold flex items-center space-x-2 transition-all duration-300 transform translate-x-12 opacity-0 pointer-events-auto max-w-sm ${
+                type === 'success' ? 'bg-white border-green-500 text-green-700' : 'bg-white border-honeyYellow text-warmBrown'
+            }`;
+            
+            const icon = type === 'success' 
+                ? '<i class="fas fa-check-circle text-green-500 text-lg"></i>' 
+                : '<i class="fas fa-exclamation-circle text-honeyYellow text-lg"></i>';
+                
+            toast.innerHTML = `${icon} <span>${message}</span>`;
+            container.appendChild(toast);
+
+            // Kích hoạt animation hiện ra
+            setTimeout(() => {
+                toast.classList.remove('translate-x-12', 'opacity-0');
+            }, 50);
+
+            // Tự động biến mất sau 3.5 giây
+            setTimeout(() => {
+                toast.classList.add('translate-x-12', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+
+        // --- ĐIỀU KHIỂN ĐỒNG HỒ ĐẾM NGƯỢC ---
+        function startCountdown() {
+            const minElem = document.getElementById('timer-min');
+            const secElem = document.getElementById('timer-sec');
+            
+            setInterval(() => {
+                if (state.timerSeconds > 0) {
+                    state.timerSeconds--;
+                } else {
+                    if (state.timerMinutes > 0) {
+                        state.timerMinutes--;
+                        state.timerSeconds = 59;
+                    } else {
+                        // Reset mẻ mới khi hết giờ
+                        state.timerMinutes = 45;
+                        state.timerSeconds = 0;
+                    }
+                }
+                
+                // Cập nhật lên UI
+                minElem.textContent = state.timerMinutes.toString().padStart(2, '0');
+                secElem.textContent = state.timerSeconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        // --- ĐIỀU KHIỂN ACCORDION FAQ ---
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            // Toggle chiều cao
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                answer.style.maxHeight = '0px';
+                icon.classList.remove('rotate-45');
+            } else {
+                // Đóng các faq khác trước
+                for (let i = 1; i <= 3; i++) {
+                    const ans = document.getElementById(`faq-answer-${i}`);
+                    const ic = document.getElementById(`faq-icon-${i}`);
+                    if (ans && ans.style.maxHeight !== '0px') {
+                        ans.style.maxHeight = '0px';
+                        ic.classList.remove('rotate-45');
+                    }
+                }
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.classList.add('rotate-45');
+            }
+        }
+
+        // --- QUẢN LÝ THÊM BÁNH VÀO GIỎ HÀNG ---
+        function addToCart(name, price, unit) {
+            // Hủy trạng thái combo đặc biệt khi chọn bánh lẻ
+            if (state.appliedCombo) {
+                state.appliedCombo = null;
+                state.cart = [];
+                showToast('Hệ thống đã tự động chuyển sang đơn hàng tùy chỉnh bánh lẻ!', 'info');
+            }
+
+            // Kiểm tra bánh đã có trong giỏ chưa
+            const existingItem = state.cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                state.cart.push({ name, price, unit, qty: 1 });
+            }
+
+            renderCart();
+            showToast(`Thêm thành công: ${name} vào đơn hàng!`);
+        }
+
+        // Áp dụng trực tiếp combo ưu đãi
+        function applyCombo(comboName, comboPrice) {
+            state.appliedCombo = {
+                name: comboName,
+                price: comboPrice
+            };
+            // Xóa rổ bánh lẻ khi chọn Combo trọn gói
+            state.cart = [];
+            
+            renderCart();
+            showToast(`Đã áp dụng thành công ${comboName}!`, 'success');
+            
+            // Tự động cuộn mượt xuống khu vực đăng ký điền đơn
+            scrollToOrderForm();
+        }
+
+        // Cập nhật số lượng thủ công trên form đơn đặt bánh
+        function updateQty(index, change) {
+            if (state.cart[index]) {
+                state.cart[index].qty += change;
+                if (state.cart[index].qty <= 0) {
+                    state.cart.splice(index, 1);
+                }
+                renderCart();
+            }
+        }
+
+        // Tính tổng và vẽ lại giao diện Giỏ hàng
+        function renderCart() {
+            const cartList = document.getElementById('cart-items-list');
+            const formTotal = document.getElementById('form-total-price');
+            const floatCart = document.getElementById('floating-cart');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotalP = document.getElementById('cart-total-price');
+
+            let total = 0;
+            let itemCount = 0;
+
+            if (state.appliedCombo) {
+                // Trường hợp chọn Combo đặc biệt
+                total = state.appliedCombo.price;
+                itemCount = 1;
+
+                cartList.innerHTML = `
+                    <div class="flex items-center justify-between text-sm py-2 bg-honeyYellow/10 px-3 rounded-lg border border-honeyYellow/20">
+                        <div class="flex-1">
+                            <span class="font-bold text-warmBrown"><i class="fas fa-gift mr-1 text-brickRed"></i> ${state.appliedCombo.name}</span>
+                            <span class="block text-xs text-warmBrown/60">Gói quà tặng combo đặc biệt</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-bold text-brickRed">${formatMoney(state.appliedCombo.price)}</span>
+                        </div>
+                    </div>
+                `;
+            } else if (state.cart.length > 0) {
+                // Trường hợp chọn bánh lẻ tùy ý
+                cartList.innerHTML = '';
+                state.cart.forEach((item, index) => {
+                    total += item.price * item.qty;
+                    itemCount += item.qty;
+
+                    const div = document.createElement('div');
+                    div.className = 'flex items-center justify-between text-sm py-2 border-b border-softGray last:border-0';
+                    div.innerHTML = `
+                        <div class="flex-1">
+                            <span class="font-semibold text-warmBrown">${item.name}</span>
+                            <span class="block text-xs text-warmBrown/50">${formatMoney(item.price)} / ${item.unit}</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button type="button" onclick="updateQty(${index}, -1)" class="w-6 h-6 rounded bg-softGray text-warmBrown hover:bg-honeyYellow/30 flex items-center justify-center font-bold text-xs"><i class="fas fa-minus"></i></button>
+                            <span class="w-6 text-center text-xs font-bold text-warmBrown">${item.qty}</span>
+                            <button type="button" onclick="updateQty(${index}, 1)" class="w-6 h-6 rounded bg-softGray text-warmBrown hover:bg-honeyYellow/30 flex items-center justify-center font-bold text-xs"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="w-20 text-right font-bold text-warmBrown">
+                            ${formatMoney(item.price * item.qty)}
+                        </div>
+                    `;
+                    cartList.appendChild(div);
+                });
+            } else {
+                // Rỗng
+                cartList.innerHTML = `<p class="text-xs text-warmBrown/50 py-2 italic text-center">Chưa có bánh nào được chọn. Hãy cuộn lên danh sách menu bấm nút "Thêm ngay" nhé!</p>`;
+            }
+
+            // Cập nhật tổng số tiền hiển thị
+            formTotal.textContent = formatMoney(total);
+            cartTotalP.textContent = formatMoney(total);
+            cartCount.textContent = itemCount;
+
+            // Hiển thị/ẩn giỏ hàng nổi góc màn hình linh hoạt
+            if (total > 0) {
+                floatCart.classList.remove('translate-y-24', 'opacity-0');
+            } else {
+                floatCart.classList.add('translate-y-24', 'opacity-0');
+            }
+        }
+
+        // Định dạng tiền tệ VND
+        function formatMoney(num) {
+            return num.toLocaleString('vi-VN') + 'đ';
+        }
+
+        // Cuộn mượt đến biểu mẫu
+        function scrollToOrderForm() {
+            const form = document.getElementById('dat-hang');
+            form.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- ĐĂNG KÝ GỬI ĐƠN HÀNG THÀNH CÔNG (MODAL) ---
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+            
+            const fullname = document.getElementById('fullname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            
+            if (state.cart.length === 0 && !state.appliedCombo) {
+                showToast('Quý khách vui lòng chọn ít nhất 1 loại bánh hoặc combo trước khi gửi đơn nhé!', 'info');
+                return;
+            }
+
+            let totalBill = 0;
+            if (state.appliedCombo) {
+                totalBill = state.appliedCombo.price;
+            } else {
+                state.cart.forEach(item => totalBill += (item.price * item.qty));
+            }
+
+            // Gán dữ liệu lên modal chúc mừng thành công
+            document.getElementById('modal-cust-name').textContent = fullname;
+            document.getElementById('modal-cust-price').textContent = formatMoney(totalBill);
+            document.getElementById('modal-cust-phone').textContent = phone;
+            document.getElementById('modal-cust-addr').textContent = address;
+
+            // Kích hoạt Modal thành công tràn màn hình
+            const modal = document.getElementById('success-modal');
+            const modalContent = document.getElementById('success-modal-content');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-90');
+            modalContent.classList.add('scale-100');
+        }
+
+        // Đóng hộp thoại Modal thành công và xóa trắng giỏ hàng
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            const modalContent = document.getElementById('success-modal-content');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-90');
+
+            // Reset Form & Giỏ hàng sau khi đặt thành công
+            document.getElementById('orderForm').reset();
+            state.cart = [];
+            state.appliedCombo = null;
+            renderCart();
+            showToast('Bếp đã dọn sẵn sành sạch để chờ đón đơn hàng tiếp theo từ bạn!', 'success');
+        }
+
+        // Khởi động các tính năng lúc tải trang
+        window.onload = function() {
+            startCountdown();
+        };
+    </script>
+</body>
+</html>
